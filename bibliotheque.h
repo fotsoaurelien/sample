@@ -1,48 +1,34 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "bibliotheque.c"
 
-int main(void) {
+#ifndef BIBLIOTHEQUE_H
+#define BIBLIOTHEQUE_H
 
-    int result = power(2, 3);
-    int first = 10, second = 20;
+// calcul de factorielle
+unsigned int fact(unsigned int value);
 
-    printf("2^3 = %d\n", result);
-    printf("6! = %u\n", fact(6));
+// élévation à une puissance
+int power(int value, unsigned int pow);
 
-    permutation(&first, &second);
-    printf("Après permutation : first = %d | second = %d\n", first, second);
+// permutation de deux entiers
+void permutation(int *a, int *b);
 
-    PERMUT(&first, &second);
-    printf("Après PERMUT : first = %d | second = %d\n", first, second);
+// résolution d'une équation du second degré
+void solve_equation(double a, double b, double c);
 
-    double a, b, c;
-    printf("\nEquation ax^2 + bx + c = 0\n");
-    printf("a : "); scanf("%lf", &a);
-    printf("b : "); scanf("%lf", &b);
-    printf("c : "); scanf("%lf", &c);
-    solve_equation(a, b, c);
+// test de nombre premier
+void nbre_premier(unsigned int n);
 
-    unsigned int n;
-    printf("\nEntrer un entier positif : ");
-    scanf("%u", &n);
-    nbre_premier(n);
+// structure point
+typedef struct {
+    double abscisse;
+    double ordonnee;
+} point;
 
-    point p1, p2;
-    printf("\nAbscisse p1 : "); scanf("%lf", &p1.abscisse);
-    printf("Ordonnee p1 : "); scanf("%lf", &p1.ordonnee);
-    printf("Abscisse p2 : "); scanf("%lf", &p2.abscisse);
-    printf("Ordonnee p2 : "); scanf("%lf", &p2.ordonnee);
+// distance entre deux points
+double distance(point a, point b);
 
-    printf("Distance = %lf\n", distance(p1, p2));
+// permutation de deux entiers
+void permutation(int *a, int *b);
+void PERMUT(int *a, int *b);
 
-int q1,q2;
-    printf("\nEntrer un nombre : ");
-    scanf("%u", &q1);
-        printf("\nEntrer un nombre : ");
-    scanf("%u", &q2);
-    printf("Avant permutation : a = %d, b = %d\n", q1, q2);
-    PERMUT(&q1, &q2);
-    printf("Après permutation : a = %d, b = %d\n", q1, q2);
-    return EXIT_SUCCESS;
-}
+
+#endif
